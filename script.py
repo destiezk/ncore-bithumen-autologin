@@ -44,7 +44,7 @@ def login(url, user_id_field, pass_id_field, u_name, u_pass):
         is_logged_in = any(word in page_content for word in success_keywords)
 
         if is_logged_in:
-            print(f"login successful: {url} - (Idő: {time.ctime()})")
+            print(f"login successful: {url} - (date: {time.ctime()})")
         else:
             print(f"login failed: {url} - logout button not found, is the login correct?")
             
