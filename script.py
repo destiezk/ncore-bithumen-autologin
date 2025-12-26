@@ -39,7 +39,7 @@ def login(url, user_id_field, pass_id_field, u_name, u_pass):
         time.sleep(10)
 
         page_content = driver.page_source.lower()
-        success_keywords = ["logout", "kijelentkezés", "kijelentkezes", "exit", "búcsú"]
+        success_keywords = ["Kilépés", "kilépés", "logout", "kijelentkezés", "kijelentkezes", "exit", "búcsú"]
         
         is_logged_in = any(word in page_content for word in success_keywords)
 
