@@ -5,10 +5,17 @@ install:
 1. mkdir ~/tracker-autologin && cd ~/tracker-autologin
 2. docker compose up --abort-on-container-exit
 
-commands:
+crontab commands (log in every sunday at 2 am):
 1. crontab -e
-2. 0 2 * * 0 cd /root/tracker-autologin && /usr/bin/docker compose up --abort-on-container-exit >> /root/tracker-login.log 2>&1 -> logs in every sunday 2 AM
+2. 0 2 * * 0 cd /root/tracker-autologin && /usr/bin/docker compose up --abort-on-container-exit >> /root/tracker-login.log 2>&1
 
 in work:
-
-<img width="1088" height="189" alt="image" src="https://github.com/user-attachments/assets/de1f61b1-abdb-46f1-a920-4c42ecd47c0f" />
+```
+autologin-1  | launching autologin...
+autologin-1  | opening: https://ncore.pro/login.php
+autologin-1  | login successful: https://ncore.pro/login.php - (Idő: Fri Dec 26 12:28:06 2025)
+autologin-1  | opening: https://bithumen.be/login.php
+autologin-1  | login successful: https://bithumen.be/login.php - (Idő: Fri Dec 26 12:28:22 2025)
+autologin-1  | quitting autologin...
+autologin-1 exited with code 0
+```
