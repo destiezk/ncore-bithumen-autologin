@@ -8,3 +8,6 @@ install:
 commands:
 1. crontab -e
 2. 0 2 * * 0 cd /root/tracker-autologin && /usr/bin/docker compose up --abort-on-container-exit >> /root/tracker-login.log 2>&1 -> logs in every sunday 2 AM
+
+in work:
+<img width="1088" height="189" alt="image" src="https://github.com/user-attachments/assets/de1f61b1-abdb-46f1-a920-4c42ecd47c0f" />
