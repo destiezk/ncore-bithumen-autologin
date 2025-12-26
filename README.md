@@ -3,8 +3,8 @@ you can also use crontab to do it every once in a while, so you don't even have 
 
 install:
 1. mkdir ~/tracker-autologin && cd ~/tracker-autologin
-2. docker compose up --abort-on-container-exit
-
+2. docker compose up
+   
 crontab commands (log in every sunday at 2 am):
 1. crontab -e
 2. 0 2 * * 0 cd /root/tracker-autologin && /usr/bin/docker compose up --abort-on-container-exit >> /root/tracker-login.log 2>&1
