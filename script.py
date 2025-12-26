@@ -46,7 +46,7 @@ def login(url, user_id_field, pass_id_field, u_name, u_pass):
         if is_logged_in:
             print(f"login successful: {url} - (Idő: {time.ctime()})")
         else:
-            print(f"login failed: {url} - logout button not found, is the ip/domain correct?")
+            print(f"login failed: {url} - logout button not found, is the login correct?")
             
     except Exception as e:
         print(f"login failed, error: ({url}): {e}")
