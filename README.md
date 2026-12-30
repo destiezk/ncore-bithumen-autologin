@@ -11,14 +11,21 @@ Lightweight, Dockerized Python + Selenium script that automatically signs in to 
 
 ## How It Works
 
-```mermaid
-flowchart LR
-  T["Manual Run / Cron"] --> A["autologin<br/>(python:3.9-slim + script.py)"]
-  A -->|"WebDriver RPC<br/>http://selenium:4444/wd/hub"| S["selenium<br/>(standalone-chrome, headless)"]
-  S -->|"POST login form"| N["nCore<br/>ncore.pro/login.php"]
-  S -->|"POST login form"| B["Bithumen<br/>bithumen.be/login.php"]
-  N -->|"Check logout keyword"| V["Log result and exit 0"]
-  B -->|"Check logout keyword"| V
+```text
+┌───────────────────┐     ┌───────────────────────────┐     ┌───────────────────────────┐
+│ Manual Run / Cron │ ──► │    autologin container    │ ──► │    selenium container     │
+│  docker compose   │     │ python:3.9-slim+script.py │     │ standalone-chrome headless│
+└───────────────────┘     └───────────────────────────┘     └──────┬─────────────┬──────┘
+                                                                   │             │
+                                                   POST login form │             │ POST login form
+                                                                   ▼             ▼
+                                                          ┌────────────────┐ ┌──────────────────┐
+                                                          │     nCore      │ │     Bithumen     │
+                                                          │ ncore.pro/login│ │ bithumen.be/login│
+                                                          └────────┬───────┘ └────────┬─────────┘
+                                                                   └────────┬─────────┘
+                                                                            ▼
+                                                              Verify logout keyword & exit 0
 ```
 
 - **Zero host dependencies:** Runs completely inside Docker (`selenium/standalone-chrome` + `python:3.9-slim`).
